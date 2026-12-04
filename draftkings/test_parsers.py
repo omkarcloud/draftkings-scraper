@@ -493,3 +493,12 @@ def test_parlays_shared_by_two_games_have_legs_in_both():
     shared = set(first) & set(second)
     assert len(first) == 10 and len(second) == 9 and len(shared) == 6
     assert all({leg["event_id"] for leg in first[i]["legs"]} == {"35102241", "35102503"} for i in shared)
+
+
+def test_is_main_is_the_sites_flag_or_none():
+    board = parsers.board(fx("league_nba_board.json"))
+    assert {s["is_main"] for e in board for m in e["markets"] for s in m["selections"]} == {True}
+    shares = parsers.board(fx("league_nba_subcategory_with_shares.json"))      # the page's own call has no `main`
+    assert {s["is_main"] for e in shares for m in e["markets"] for s in m["selections"]} == {None}
+    assert {m["is_main"] for e in shares for m in e["markets"]} == {None}
+    assert parsers.flag(False) is False and parsers.flag("true") is None

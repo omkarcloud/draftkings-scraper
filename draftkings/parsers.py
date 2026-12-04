@@ -58,6 +58,13 @@ def score(value):
     return text if parsed is None else parsed
 
 
+def flag(value):
+    """A yes / no the site sends, as it sends it; None when it does not say. The
+    league boards mark every price of their main lines `main: true`; an event's
+    categories and the pages' own calls never send the key, which is not a no."""
+    return value if isinstance(value, bool) else None
+
+
 def country(value):
     """A participant's country as the site codes it ('US', 'NA' for Namibia, 'EN' for England);
     None for its "unknown" code ZZ."""
@@ -300,7 +307,7 @@ def parse_selection(raw, show_unshown=True):
         "line": number(raw.get("points")),
         "milestone": number(raw.get("milestoneValue")),
         "outcome_type": lower_snake(raw.get("outcomeType")),
-        "is_main": raw.get("main") is True,
+        "is_main": flag(raw.get("main")),
         "bet_percent": percent(meta.get("betPercent")),
         "handle_percent": percent(meta.get("handlePercent")) if show_unshown else None,
         "score_home": number(meta.get("scoreHome")),
@@ -319,7 +326,7 @@ def parse_market(raw, selections=(), subcategory_names=None, show_unshown=True):
         "name": clean(raw.get("name")),
         "type": {"id": _id(market_type.get("id") or raw.get("marketTypeId")), "name": clean(market_type.get("name"))},
         "subcategory": {"id": subcategory_id, "name": (subcategory_names or {}).get(subcategory_id)},
-        "is_main": raw.get("main") is True,
+        "is_main": flag(raw.get("main")),
         "is_suspended": raw.get("isSuspended") if isinstance(raw.get("isSuspended"), bool) else None,
         "tags": _tags(raw.get("tags")),
         "selections": [parse_selection(s, show_unshown) for s in selections],
@@ -423,7 +430,7 @@ def _live_selection(raw):
         "true_odds": number(raw.get("oddsDecimal")) or None,
         "line": number(raw.get("line")),
         "participant": clean(raw.get("participant")),
-        "is_main": raw.get("main") is True,
+        "is_main": flag(raw.get("main")),
         "tags": _tags(raw.get("tags")),
     }
 
