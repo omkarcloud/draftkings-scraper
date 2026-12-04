@@ -1,0 +1,1 @@
+{"sports": [], "leagues": [], "events": [], "markets": [], "selections": [], "subscriptionPartials": {"events-737006209": {"entity": "events", "query": "$filter=id in ('999999999') and tags/any(t: t eq 'OSB')", "includeMarkets": "$filter=tags/any(t: t eq 'PrimaryMarket') and tags/any(t: t eq 'OSB')", "locale": "en"}}}

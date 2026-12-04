@@ -1,0 +1,1 @@
+{"contentCards": [], "subscriptionPartial": {"entity": "ContentCards", "query": "$filter=contentCardType eq 'all' and eventId eq '999999999' and tags eq 'OSB'", "locale": "en"}}

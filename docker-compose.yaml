@@ -1,0 +1,12 @@
+services:
+  draftkings-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: leave this unset to go out from your own connection.
+      # DraftKings answers your own connection in the US, Canada and the UK.
+      # Anywhere else, set this to a US residential proxy.
+      # - DRAFTKINGS_PROXY=http://user:pass@host:port
